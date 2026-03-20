@@ -2,8 +2,13 @@
   "scopeName": "clips",
   "name": "Clips",
   "comment": "Clips language support for VS Code",
-  "fileTypes": ["clp"],
+  "fileTypes": [
+    "clp"
+  ],
   "patterns": [
+    {
+      "include": "#annotations"
+    },
     {
       "include": "#comments"
     },
@@ -16,6 +21,14 @@
     }
   ],
   "repository": {
+    "annotations": {
+      "patterns": [
+        {
+          "match": "(;;@).*$\n?",
+          "name": "entity.name.type.clips"
+        }
+      ]
+    },
     "comments": {
       "patterns": [
         {
